@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Store - Premium Apps with Cart & Calculator</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --light-blue: #bfe3ff;
+            --light-pink: #ffd3e8;
+            --pastel-blue-bg: #edf6ff;
+            --pastel-pink-bg: #fff0f7;
+            --accent-blue: #3b82f6;
+            --accent-pink: #ec4899;
+            --star-gold: #fbbf24;
+            --text-dark: #1e293b;
+            --text-soft: #64748b;
+            --white: #ffffff;
+            --card-shadow: 0 8px 20px rgba(191, 227, 255, 0.35);
+            --card-hover: 0 12px 25px rgba(236, 72, 153, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #dbeafe 0%, #fce7f3 50%, #fef2f2 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* ANIMASI BACKGROUND */
+        .stars-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; z-index: 0; pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            color: var(--star-gold);
+            animation: twinkle 2s infinite ease-in-out alternate;
+            filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.8));
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+        }
+
+        .cloud-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; z-index: 0; pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+            animation: moveClouds 30s linear infinite;
+        }
+
+        .cloud::before, .cloud::after {
+            content: ''; position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .cloud1 { width: 160px; height: 50px; top: 8%; left: -180px; animation-duration: 28s; }
+        .cloud1::before { width: 70px; height: 70px; top: -35px; left: 25px; }
+        .cloud1::after { width: 50px; height: 50px; top: -20px; left: 80px; }
+
+        .cloud2 { width: 200px; height: 60px; top: 25%; left: -220px; animation-duration: 38s; animation-delay: 5s; }
+        .cloud2::before { width: 80px; height: 80px; top: -40px; left: 35px; }
+        .cloud2::after { width: 65px; height: 65px; top: -30px; left: 100px; }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 300px)); }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+
+        /* BANNER STORE */
+        .store-banner-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--white);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .store-img-wrap {
+            width: 100%;
+            max-height: 260px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .store-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .store-title-wrap { margin-top: 12px; }
+        .store-title-wrap h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .store-title-wrap h1 i { color: var(--accent-blue); }
+        .store-title-wrap p { font-size: 0.88rem; color: var(--text-soft); font-weight: 700; }
+
+        /* SECRETO SECTION */
+        .secreto-section {
+            background: linear-gradient(135deg, var(--pastel-pink-bg), var(--pastel-blue-bg));
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--white);
+            margin-bottom: 25px;
+        }
+
+        .secreto-header { text-align: center; margin-bottom: 12px; }
+        .secreto-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            color: var(--accent-pink);
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+
+        .secreto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .secreto-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .secreto-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 6px 15px rgba(236, 72, 153, 0.2);
+        }
+
+        .secreto-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #f472b6, var(--accent-pink));
+            color: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0;
+        }
+
+        .secreto-info h3 { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; }
+        .secreto-info p { font-size: 0.72rem; color: var(--text-soft); font-weight: 600; }
+
+        /* SEARCH BAR */
+        .section-title {
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        .section-title span { color: var(--accent-blue); }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 18px 10px 42px;
+            border-radius: 30px;
+            border: 2px solid var(--white);
+            font-size: 0.88rem; outline: none;
+            box-shadow: 0 4px 12px rgba(191, 227, 255, 0.4);
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        .search-box i {
+            position: absolute; left: 16px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-blue); font-size: 0.95rem;
+        }
+
+        /* COMPACT PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            display: flex; flex-direction: column;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-hover);
+        }
+
+        .product-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: linear-gradient(135deg, #f472b6, var(--accent-pink));
+            color: var(--white);
+            padding: 2px 8px; font-size: 0.65rem; font-weight: 800;
+            border-radius: 12px; z-index: 2;
+        }
+
+        .product-image-wrap {
+            height: 100px;
+            background: linear-gradient(135deg, var(--pastel-blue-bg), var(--pastel-pink-bg));
+            display: flex; align-items: center; justify-content: center;
+            padding: 10px;
+        }
+
+        .product-image-wrap img {
+            max-width: 55px; max-height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+        }
+
+        .product-info {
+            padding: 12px;
+            display: flex; flex-direction: column; flex-grow: 1;
+        }
+
+        .product-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.98rem; color: var(--text-dark);
+            margin-bottom: 4px; line-height: 1.2;
+        }
+
+        .product-desc {
+            font-size: 0.72rem; color: var(--text-soft);
+            margin-bottom: 10px; flex-grow: 1;
+            line-height: 1.3; font-weight: 600;
+            display: -webkit-box; -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        .price-container {
+            margin-bottom: 10px;
+            background: var(--pastel-blue-bg);
+            padding: 6px 10px; border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .price-label { font-size: 0.62rem; color: var(--text-soft); font-weight: 800; }
+        .product-price { font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: var(--accent-blue); }
+
+        .btn-add-cart {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            background: linear-gradient(135deg, #60a5fa, var(--accent-pink));
+            color: var(--white); text-decoration: none;
+            padding: 8px; border-radius: 12px;
+            font-weight: 800; font-size: 0.78rem;
+            transition: all 0.2s ease; border: none; cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-add-cart:hover { opacity: 0.95; transform: scale(0.98); }
+
+        /* FLOATING CART BUTTON */
+        .cart-float-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            color: var(--white); padding: 14px 20px; border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; z-index: 99; transition: all 0.3s ease;
+            border: 2px solid var(--white);
+        }
+
+        .cart-float-btn:hover { transform: scale(1.05); }
+
+        .cart-count-badge {
+            background: var(--white); color: var(--accent-pink);
+            font-family: 'Fredoka', sans-serif; font-size: 0.85rem;
+            width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+        }
+
+        /* MODAL KERANJANG & KALKULATOR */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            z-index: 100; display: none; align-items: center; justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .cart-modal {
+            background: var(--white); border-radius: 24px;
+            width: 100%; max-width: 480px; max-height: 85vh;
+            display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: popUp 0.3s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--pastel-blue-bg), var(--pastel-pink-bg));
+            padding: 16px 20px; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 2px solid var(--white);
+        }
+
+        .modal-header h2 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--text-dark); }
+        .close-btn { background: none; border: none; font-size: 1.3rem; color: var(--text-soft); cursor: pointer; }
+
+        .modal-body { padding: 15px; overflow-y: auto; flex-grow: 1; }
+
+        .cart-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cart-item-info h4 { font-family: 'Fredoka', sans-serif; font-size: 0.95rem; }
+        .cart-item-info p { font-size: 0.8rem; color: var(--accent-blue); font-weight: 700; }
+
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn {
+            width: 26px; height: 26px; border-radius: 8px;
+            border: none; background: var(--pastel-blue-bg);
+            color: var(--accent-blue); font-weight: 800; cursor: pointer;
+        }
+
+        .modal-footer {
+            padding: 18px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+        }
+
+        .calc-box {
+            background: var(--pastel-pink-bg); padding: 12px; border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .calc-row {
+            display: flex; justify-content: space-between; font-size: 0.88rem;
+            margin-bottom: 4px; font-weight: 600; color: var(--text-soft);
+        }
+
+        .calc-row.total {
+            font-family: 'Fredoka', sans-serif; font-size: 1.15rem;
+            color: var(--accent-pink); margin-top: 8px;
+            border-top: 1px dashed rgba(236, 72, 153, 0.3); padding-top: 8px;
+        }
+
+        .btn-checkout {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: var(--white); border: none; padding: 12px; border-radius: 14px;
+            font-weight: 800; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+        }
+
+        footer { margin-top: 40px; text-align: center; color: var(--text-soft); font-size: 0.8rem; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg" id="starsContainer"></div>
+
+    <div class="cloud-bg">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- BANNER FOTO STORE -->
+        <div class="store-banner-card">
+            <div class="store-img-wrap">
+                <img src="https://i.ibb.co.com/C3xWWKXg/Base-store.png" alt="Cloud Store Banner">
+            </div>
+            <div class="store-title-wrap">
+                <h1><i class="fa-solid fa-cloud"></i> Cloud Store</h1>
+                <p>Digital Apps & Premium Accounts Store ✨☁️</p>
+            </div>
+        </div>
+
+        <!-- KOTAK SECRETO.SITE -->
+        <div class="secreto-section">
+            <div class="secreto-header">
+                <h2><i class="fa-solid fa-user-secret"></i> Secreto Box</h2>
+            </div>
+            <div class="secreto-grid">
+                <a href="https://secreto.site/id/ayxmr7" target="_blank" class="secreto-card">
+                    <div class="secreto-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <div class="secreto-info">
+                        <h3>Kritik & Saran</h3>
+                        <p>Kirim pesan anonim</p>
+                    </div>
+                </a>
+                <a href="https://t.me/testimonicloudstore11" target="_blank" class="secreto-card">
+                    <div class="secreto-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="secreto-info">
+                        <h3>Testimoni</h3>
+                        <p>Review pembeli</p>
+                    </div>
+                </a>
+                <a href="https://wa.me/message/B6D4IIRZSXJQL1" target="_blank" class="secreto-card">
+                    <div class="secreto-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <div class="secreto-info">
+                        <h3>Req Aplikasi</h3>
+                        <p>Minta stok baru</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <h2 class="section-title">Katalog <span>Aplikasi</span></h2>
+        
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Cari aplikasi...">
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <footer>
+            <p>&copy; 2026 <strong>Cloud Store</strong>. Multi-Cart Edition ☁️⭐</p>
+        </footer>
+
+    </div>
+
+    <!-- FLOATING CART BUTTON -->
+    <div class="cart-float-btn" onclick="toggleCartModal()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <div class="cart-count-badge" id="cartCount">0</div>
+    </div>
+
+    <!-- MODAL KERANJANG & KALKULATOR -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-basket-shopping"></i> Keranjang Belanja</h2>
+                <button class="close-btn" onclick="toggleCartModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItemsContainer">
+                <!-- Diisi oleh JS -->
+            </div>
+            <div class="modal-footer">
+                <!-- KALKULATOR HARGA -->
+                <div class="calc-box">
+                    <div class="calc-row">
+                        <span>Total Item:</span>
+                        <span id="calcTotalItems">0 produk</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span>Total Harga:</span>
+                        <span id="calcTotalPrice">Rp 0</span>
+                    </div>
+                </div>
+                <a href="#" id="checkoutBtn" target="_blank" class="btn-checkout">
+                    <i class="fa-brands fa-whatsapp"></i> Beli via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // BINTANG KELAP-KELIP
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 25; i++) {
+            const star = document.createElement('i');
+            star.className = 'fa-solid fa-star star';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.fontSize = (Math.random() * 8 + 6) + 'px';
+            starsContainer.appendChild(star);
+        }
+
+        const NOMOR_WHATSAPP = "6285880867243";
+
+        // DATA PRODUK (Gunakan angka murni tanpa 'Rp' agar kalkulator otomatis menghitung)
+        const products = [
+            { id: 1, name: "Spotify", badge: "Indplan", price: 25000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/174/174872.png", description: "20-25 = 1 bulan, wajib ss login." },
+            { id: 2, name: "Spotify", badge: "Famplan", price: 20000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/174/174872.png", description: "20-25 = 1 bulan, wajib ss login." },
+            { id: 3, name: "YouTube", badge: "Famplan", price: 2000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/1384/1384060.png", description: "wajib ss login." },
+            { id: 4, name: "YouTube", badge: "Jaspay Indplan", price: 4000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/1384/1384060.png", description: "wajib ss login." },
+            { id: 5, name: "YouTube", badge: "Jaspay Famplan", price: 5000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/1384/1384060.png", description: "wajib ss login." },
+            { id: 6, name: "Netflix", badge: "1 User", price: 25000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/5977/5977590.png", description: "Garansi selama mengikuti SnK, wajib ss login." },
+            { id: 7, name: "Netflix", badge: "2 User", price: 20000, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/5977/5977590.png", description: "Garansi selama mengikuti SnK, wajib ss login." },
+            { id: 8, name: "Canva", badge: "Member", price: 3500, period: "1 Bulan", image: "https://cdn-icons-png.flaticon.com/512/5968/5968705.png", description: "Wajib ss login." },
+            { id: 9, name: "Canva", badge: "Lifetime", price: 5000, period: "Lifetime", image: "https://cdn-icons-png.flaticon.com/512/5968/5968705.png", description: "gar 1b, prem sampe akun koid." },
+            { id: 10, name: "CapCut", badge: "Member", price: 8000, period: "7 Hari", image: "https://i.ibb.co.com/8gnCGvdV/c410c7c8c7bb31013500d214a7da8a8b.jpg", description: "gar5d, wajib ss login, durasi lain tanya own." },
+            { id: 11, name: "Nokos", badge: "Indonesia", price: 5000, period: "No Garansi", image: "https://i.ibb.co.com/6RvTdy7n/ef55acaed134cf97d2a5f9f1e4815295.jpg", description: "Wajib ss login." },
+            { id: 12, name: "Nokos", badge: "Luar Negeri", price: 8000, period: "No Garansi", image: "https://i.ibb.co.com/6RvTdy7n/ef55acaed134cf97d2a5f9f1e4815295.jpg", description: "Wajib ss login, hanya beberapa." },
+        ];
+
+        let cart = [];
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+        }
+
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            if(items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 20px; font-weight: 700;">Tidak ditemukan...</p>';
+                return;
+            }
+            items.forEach(product => {
+                const cardHTML = `
+                    <div class="product-card">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        <div class="product-image-wrap">
+                            <img src="${product.image}" alt="${product.name}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1144/1144760.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-desc">${product.description}</p>
+                            <div class="price-container">
+                                <span class="price-label">${product.period}</span>
+                                <span class="product-price">${formatRupiah(product.price)}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="btn-add-cart">
+                                <i class="fa-solid fa-cart-plus"></i> + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existItem = cart.find(item => item.id === productId);
+            if(existItem) {
+                existItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCart();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if(item) {
+                item.qty += delta;
+                if(item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').innerText = totalCount;
+
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #64748b; padding: 30px; font-weight: 700;">Keranjang masih kosong 🛒</p>';
+            } else {
+                cart.forEach(item => {
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name} (${item.period})</h4>
+                                <p>${formatRupiah(item.price * item.qty)}</p>
+                            </div>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span style="font-weight: 800; font-size: 0.9rem;">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('calcTotalItems').innerText = `${totalCount} produk`;
+            document.getElementById('calcTotalPrice').innerText = formatRupiah(totalPrice);
+
+            let listText = cart.map(i => `- ${i.name} (${i.period}) x${i.qty} = ${formatRupiah(i.price * i.qty)}`).join('');
+            let waPesan = `Halo Kak, saya mau membeli: ${listText} *Total Pembayaran: ${formatRupiah (totalPrice)}*`;
+            document.getElementById('checkoutBtn').href = `https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(waPesan)}`;
+        }
+
+        function toggleCartModal() {
+            document.getElementById('cartModal').classList.toggle('active');
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.description.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+        }
+
+        renderProducts(products);
+    </script>
+</body>
+</html>
